@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tubora</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<div class="top">
+  <img src="icons/icon48.png" width="32" height="32" alt="Tubora logo">
+  <div class="ttl"><b>Tubora</b><small id="status" class="muted" data-i18n="pop_loading">Loading…</small></div>
+  <label class="sw" data-i18n-title="pop_master_title" title="Enable or disable everything"><input type="checkbox" data-k="enabled" data-i18n-aria="master_aria" aria-label="Enable extension"><i></i></label>
+</div>
+
+<div class="card">
+  <label class="row"><span data-i18n="nav_profiles">Profiles</span></label>
+  <select id="profSel" data-i18n-aria="nav_profiles" aria-label="Profiles"></select>
+</div>
+
+<div class="card">
+  <label class="row"><span data-i18n="logo_title">Premium logo</span><span class="sw"><input type="checkbox" data-k="logo"><i></i></span></label>
+  <label class="row"><span data-i18n="adblock_title">Block ads</span><span class="sw"><input type="checkbox" data-k="adblock.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="pop_skip_sponsors">Skip sponsors</span><span class="sw"><input type="checkbox" data-k="sponsor.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="shorts_title">Hide Shorts</span><span class="sw"><input type="checkbox" data-k="shorts.hide"><i></i></span></label>
+  <label class="row"><span data-i18n="amb_title">Ambient light</span><span class="sw"><input type="checkbox" data-k="ambient.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="mini_title">Mini player</span><span class="sw"><input type="checkbox" data-k="miniplayer.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="cin_title">Cinema mode</span><span class="sw"><input type="checkbox" data-k="cinema.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="vf_title">Video Filters</span><span class="sw"><input type="checkbox" data-k="videoFilters.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="dl_title">Dislike counter</span><span class="sw"><input type="checkbox" data-k="dislikes.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="tr_title">Transcript</span><span class="sw"><input type="checkbox" data-k="transcript.enabled"><i></i></span></label>
+  <label class="row"><span data-i18n="pb_title">Custom progress bar</span><span class="sw"><input type="checkbox" data-k="progressBar.enabled"><i></i></span></label>
+</div>
+
+<div class="card">
+  <label class="row"><span data-i18n="nav_equalizer">Equalizer</span><span class="sw"><input type="checkbox" data-k="eq.enabled" id="eqOn"><i></i></span></label>
+  <select id="eqPreset" data-i18n-aria="nav_equalizer" aria-label="Equalizer preset"></select>
+  <a href="#" id="eqEdit" class="link" data-i18n="pop_eq_edit">Fine-tune or save your own in the dashboard</a>
+</div>
+
+<small class="muted hint" data-i18n="pop_hint">These are just the quick switches. The extension does a lot more, so open the dashboard to see everything it can do.</small>
+<button class="primary wide" id="openDash" data-i18n="pop_open_dash">Open dashboard</button>
+<script src="i18n.js"></script>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body></html>

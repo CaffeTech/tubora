@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goodbye — Tubora</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="goodbye.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="bye-badge" data-i18n="bye_badge">Extension removed</span>
+      <label class="lang-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <select id="byeLang" data-i18n-aria="lang_title" aria-label="Language">
+          <option value="en">English</option>
+          <option value="pt">Português</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="ru">Русский</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+    </div>
+    <img class="brand" src="assets/tubora-wordmark.png" width="900" height="228" alt="Tubora">
+    <h1><span data-i18n="bye_h1_a">Thanks for trying </span><span data-i18n="bye_h1_b">Tubora</span></h1>
+    <p class="lead" data-i18n="bye_lead">Your YouTube tweaks have been removed. Nothing was left behind on any server—all settings lived only in your browser.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="card bye-card" id="byeFormCard">
+      <h2 data-i18n="bye_reason_h">What made you leave? (optional)</h2>
+      <div class="reason-list" id="byeReasons" role="group">
+        <button type="button" class="reason-chip" data-reason="perf" data-i18n="bye_r_perf">Performance or YouTube compatibility</button>
+        <button type="button" class="reason-chip" data-reason="bug" data-i18n="bye_r_bug">Found a bug or visual issue</button>
+        <button type="button" class="reason-chip" data-reason="feat" data-i18n="bye_r_feat">Missing a feature I needed</button>
+        <button type="button" class="reason-chip" data-reason="temp" data-i18n="bye_r_temp">Just testing / temporary use</button>
+        <button type="button" class="reason-chip" data-reason="other" data-i18n="bye_r_other">Other reason</button>
+      </div>
+      <textarea id="byeNote" class="bye-note" rows="3" maxlength="400" placeholder="Tell us briefly what could be better…" data-i18n-ph="bye_note_ph" data-i18n-aria="bye_note_ph" aria-label="Feedback"></textarea>
+      <div class="bye-actions">
+        <button type="button" class="btn primary" id="byeSend" data-i18n="bye_btn_send">Submit feedback</button>
+        <a class="btn" href="https://www.youtube.com" target="_blank" rel="noopener" data-i18n="bye_btn_yt">Back to YouTube</a>
+      </div>
+      <p id="byeThanks" class="bye-thanks" role="status" hidden data-i18n="bye_thanks">Thanks for your feedback! It helps shape future versions of Tubora.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card tip-card">
+      <h3 data-i18n="bye_tip_h">Changed your mind?</h3>
+      <p class="muted" data-i18n="bye_tip_d">You can reinstall Tubora anytime from your extension package or browser extensions page.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="wel_ft_1">Unofficial project, not affiliated with Google or YouTube. “YouTube” and the YouTube Premium logo are trademarks of their respective owners. The logo is a visual change only and does not unlock any Premium feature.</p>
+  </div>
+</footer>
+<script src="i18n.js"></script>
+<script src="goodbye.js"></script>
+</body>
+</html>

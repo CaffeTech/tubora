@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Tubora",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwpA2Tu0FmyfiXnYL0FqxHxR+fsC4nwaN+783/sTiTwup+cpXpbw62EYkEzcao4XVTD/y4aGwum+JSrsTW9k+YmHM9sAEXk7+h9eZs+f4LHR2mSMeY0TBFMFuqyAaJukQlVFCYuT7rXUAEHQAI9sq6xAfR9DIR2eHj61+uthmVK9p9BA6rgR8Tn00IDcrY01ctBoGkFEWx71Ss8amCQFJglsgTClY0ucAQjnZS1WO2AeSRAo8vnuhsJ2vDLsrVOv6T4ZtQFCkoiZ7yEm2fkWOZhioCDamTZ2IdishibwAQR8lgzHNyQrotzfz0xdvraH1WvyL/D39v72j6Ixoak/zSQIDAQAB",
+  "description": "Tubora: Premium logo, ad blocking, sponsor skipping, dislike counter, transcripts, custom progress bar, equalizer and more for YouTube. Unofficial, not affiliated with Google.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://sponsor.ajay.app/*",
+    "https://returnyoutubedislikeapi.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tubora",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "js": [
+        "i18n.js",
+        "shared.js",
+        "dislikes.js",
+        "api/transcript.js",
+        "transcript.js",
+        "progressbar.js",
+        "playlist.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "version_name": "1.0.0-release"
+}

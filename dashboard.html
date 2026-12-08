@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tubora – Dashboard</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="icons/icon48.png" width="34" height="34" alt="Tubora logo">
+      <div><b>Tubora</b><small class="muted" data-i18n="app_sub">for YouTube</small></div>
+    </div>
+
+    <nav class="nav" data-i18n-aria="nav_aria" aria-label="Dashboard sections">
+      <button type="button" class="nav-item active" data-go="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="nav_overview">Overview</span>
+      </button>
+      <button type="button" class="nav-item" data-go="profiles">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span data-i18n="nav_profiles">Profiles</span>
+      </button>
+      <button type="button" class="nav-item" data-go="features">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span data-i18n="nav_features">Features</span>
+      </button>
+      <button type="button" class="nav-item" data-go="hiding">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        <span data-i18n="nav_blocking">Blocking &amp; Hiding</span>
+      </button>
+      <button type="button" class="nav-item" data-go="sponsor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l8 7-8 7z"/><path d="M17 5v14"/></svg>
+        <span data-i18n="nav_sponsor">Sponsors</span>
+      </button>
+      <button type="button" class="nav-item" data-go="playback">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>
+        <span data-i18n="nav_playback">Playback</span>
+      </button>
+      <button type="button" class="nav-item" data-go="appearance"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg><span data-i18n="nav_appearance">Appearance</span></button>
+      <button type="button" class="nav-item" data-go="subtitles">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h3M13 11h4M7 15h6M16 15h1"/></svg>
+        <span data-i18n="nav_subs_tr">Subtitles &amp; Transcript</span>
+      </button>
+<button type="button" class="nav-item" data-go="video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span data-i18n="nav_video">Video</span>
+      </button>
+      <button type="button" class="nav-item" data-go="equalizer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="16" r="2"/></svg>
+        <span data-i18n="nav_equalizer">Equalizer</span>
+      </button>
+      <button type="button" class="nav-item" data-go="data">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span data-i18n="nav_data_about">Data &amp; About</span>
+      </button>
+    </nav>
+
+    <div class="side-ft">
+      <span id="appVer" class="muted">v1.0.0-release</span>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar">
+      <h1 id="pageTitle">Overview</h1>
+      <div class="top-actions">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="Search settings…" data-i18n-ph="search_ph" data-i18n-aria="search_aria" aria-label="Search settings">
+        </label>
+        <button type="button" class="pill" id="statusPill" data-go="overview#summaryCard"><i class="sdot"></i><span id="pillText">0/10 active</span></button>
+        <label class="master"><span data-i18n="master_active">Active</span><span class="sw"><input type="checkbox" data-k="enabled" data-i18n-aria="master_aria" aria-label="Enable extension"><i></i></span></label>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="searchBar" class="search-bar" hidden>
+        <span id="searchCount" class="muted"></span>
+        <button type="button" id="searchClear" data-i18n="search_clear">Clear search</button>
+      </div>
+      <div id="searchEmpty" class="card muted" hidden data-i18n="search_empty">No settings match your search.</div>
+      <span id="depOffHint" class="sr-only" data-i18n="dep_off_hint">Enable the feature to apply.</span>
+
+      <section id="overview" data-sec="overview" data-title-key="nav_overview" class="has-aside active">
+        <div class="card hero-card">
+          <div class="preview-mini" aria-hidden="true">
+            <div class="pm-top">
+              <span class="pm-play"><i></i></span>
+              <span class="pm-logo">Tubora</span>
+            </div>
+            <div class="pm-screen">
+              <div class="pm-eq"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="pm-pills"><span>1.5×</span><span>150%</span></div>
+            </div>
+            <div class="pm-bar">
+              <span class="pm-fill"></span>
+              <span class="pm-seg"></span>
+              <span class="pm-knob"></span>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-head">
+              <div>
+                <h2 data-i18n="hero_title">Tubora for YouTube</h2>
+                <p class="muted" data-i18n="hero_desc">Premium look, ad blocking, sponsor skipping, speed control, volume boost &amp; 10-band equalizer.</p>
+              </div>
+            </div>
+            <div class="hero-status">
+              <div>
+                <b data-i18n="hero_status_title">Extension active</b>
+                <p class="muted"><span data-i18n="hero_status_hint">Toggle everything from the top-right switch. Shortcuts:</span> <kbd>[</kbd> <kbd>]</kbd> <kbd>\</kbd> <kbd>Alt</kbd>+<kbd>↑/↓</kbd> <kbd>Alt</kbd>+<kbd>S</kbd></p>
+              </div>
+              <span class="sw"><input type="checkbox" data-k="enabled" data-i18n-aria="master_aria" aria-label="Enable extension"><i></i></span>
+            </div>
+            <div class="hero-btns">
+              <a class="btn primary" href="https://www.youtube.com" target="_blank" rel="noopener" data-i18n="btn_open_yt">Open YouTube</a>
+              <button type="button" data-go="profiles" data-i18n="nav_profiles">Profiles</button>
+              <button type="button" data-go="equalizer" data-i18n="btn_tune_eq">Tune equalizer</button>
+              <button type="button" id="ovBackNormal" data-i18n="prof_back_normal">Back to normal</button>
+              <a class="linkbtn" href="welcome.html" target="_blank" data-i18n="btn_welcome">Welcome guide</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <div><b data-i18n="act_title">Activity &amp; status</b><p class="muted small" data-i18n="act_desc">Stored locally in your browser, without leaving your device.</p></div>
+          </div>
+          <div class="stats-grid">
+            <div class="tile"><i class="dot" style="background:var(--accent)"></i><div><span class="muted" data-i18n="st_ads">Ads removed</span><b id="stAds">0</b></div></div>
+            <div class="tile"><i class="dot" style="background:#2ba6a0"></i><div><span class="muted" data-i18n="st_seg">Segments skipped</span><b id="stSeg">0</b></div></div>
+            <div class="tile"><i class="dot" style="background:#3ea6ff"></i><div><span class="muted" data-i18n="st_sec">Time saved</span><b id="stSec">0s</b></div></div>
+            <div class="tile"><i class="dot" style="background:var(--ok)"></i><div><span class="muted" data-i18n="st_feat">Active features</span><b id="stFeat">0/10</b></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b data-i18n="chart_title">Last 14 days</b>
+            <span class="legend"><i style="background:var(--accent)"></i><span data-i18n="chart_ads">Ads</span> <i style="background:#2ba6a0"></i><span data-i18n="chart_seg">Segments</span></span></div>
+          <div id="chart" class="chart" role="img" data-i18n-aria="chart_aria" aria-label="Bar chart of ads removed and segments skipped over the last 14 days"></div>
+        </div>
+
+        <div class="card summary-card" id="summaryCard">
+          <div class="hd"><div><b data-i18n="sum_title">Current configuration</b><p class="muted small" data-i18n="sum_desc">Quick overview of your active settings across categories.</p></div></div>
+          <div id="summaryList" class="summary-list"></div>
+        </div>
+      
+        <h3 class="sub-cat" id="aboutSubCat" data-i18n="nav_about">About</h3>
+        <div class="card">
+          <p class="muted" data-i18n="about_summary">Unofficial project not affiliated with YouTube. Sponsor segments come from SponsorBlock; everything else stays locally in your browser.</p>
+          <details class="about-det">
+            <summary data-i18n="about_details_btn">View full legal notice</summary>
+            <div class="about-det-body">
+              <p data-i18n="about_p1">Unofficial project, not affiliated with Google or YouTube. “YouTube” and the YouTube Premium logo are trademarks of their respective owners. The Premium logo is a visual change only and does not unlock any Premium feature.</p>
+              <p class="muted" data-i18n="about_p2">Sponsor data comes from the community project SponsorBlock (sponsor.ajay.app). The extension sends only the first 4 characters of a hashed video ID to look up segments, and stores everything else locally in your browser. Ad blocking may go against YouTube’s Terms of Service, so use it at your own discretion.</p>
+            </div>
+          </details>
+          <p style="margin-top:10px"><a class="linkbtn" href="welcome.html" target="_blank" data-i18n="btn_show_welcome">Show the welcome page</a></p>
+        </div>
+
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_ov_h">.</b><p class="muted small" data-i18n="as_ov_d">.</p></div></div><div id="asSuggest" class="as-list"></div></div></div>
+      </section>
+
+      <section id="profiles" data-sec="profiles" data-title-key="nav_profiles" class="has-aside">
+        <h2 class="sec-h" data-i18n="prof_h">Usage profiles</h2>
+        <div class="card">
+          <div class="prof-top-hd">
+            <div>
+              <div class="prof-title-line">
+                <b data-i18n="prof_h">Usage profiles</b>
+                <span id="profActiveBadge" class="prof-active-pill"></span>
+              </div>
+              <p class="muted small" data-i18n="prof_desc">Switch quickly between presets tailored for study, work, gaming, music and more, or save your own.</p>
+            </div>
+            <div class="prof-top-actions">
+              <button type="button" id="profBackNormal" data-i18n="prof_back_normal">Back to normal</button>
+            </div>
+          </div>
+          <span id="profMsg" class="muted small" role="status"></span>
+        </div>
+
+        <div class="card" id="profBuiltinCard">
+          <div class="hd"><b data-i18n="prof_builtin_h">Built-in profiles</b></div>
+          <div id="profBuiltinGrid" class="prof-grid"></div>
+        </div>
+
+        <div class="card" id="profCustomCard">
+          <div class="hd"><b data-i18n="prof_custom_h">My profiles</b></div>
+          <div id="profCustomGrid" class="prof-grid"></div>
+        </div>
+
+        <div class="card">
+          <b data-i18n="prof_save_h">Save current setup as a profile</b>
+          <p class="muted small" data-i18n="prof_save_d">Saves your current logo, ad blocker, sponsor rules, Shorts setting, speed, volume boost and equalizer into a reusable profile.</p>
+          <div class="save">
+            <input type="text" id="profName" maxlength="30" placeholder="Profile name" data-i18n-ph="prof_name_ph" data-i18n-aria="prof_name_ph" aria-label="Profile name">
+            <button type="button" class="primary" id="profSave" data-i18n="prof_save_btn">Save as new profile</button>
+          </div>
+        </div>
+      
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_pf_h">.</b></div></div><p class="as-p" data-i18n="as_pf_in">.</p><p class="as-sub" data-i18n="as_pf_out_h">.</p><p class="as-p muted" data-i18n="as_pf_out">.</p><div id="profXrefs" class="as-xref-list"></div><p class="as-tip" data-i18n="as_pf_tip">.</p></div></div>
+      </section>
+
+      <section id="features" data-sec="features" data-title-key="nav_features" class="has-aside">
+        <h2 class="sec-h" data-i18n="feat_h">Features</h2>
+        <div class="card list">
+          <div class="item">
+            <div><b data-i18n="lang_title">Language</b><p class="muted" data-i18n="lang_desc">Automatically matches your browser region, or choose manually.</p></div>
+            <select id="langSelect" data-k="lang" data-i18n-aria="lang_title" aria-label="Language">
+              <option value="auto" id="langAutoOpt">Automatic</option>
+              <option value="en">English</option>
+              <option value="pt">Português</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="it">Italiano</option>
+              <option value="ru">Русский</option>
+              <option value="ja">日本語</option>
+            </select>
+          </div>
+          <label class="item" id="logoItem"><div><b data-i18n="logo_title">Premium logo</b><p class="muted" data-i18n="logo_desc">Replaces the YouTube logo in the top-left corner.</p></div><span class="sw"><input type="checkbox" data-k="logo"><i></i></span></label>
+          <label class="item" id="adblockItem"><div><b data-i18n="adblock_title">Block ads</b><p class="muted" data-i18n="adblock_desc">Strips ad data from player responses and removes ad slots. Best effort, YouTube changes often.</p></div><span class="sw"><input type="checkbox" data-k="adblock.enabled"><i></i></span></label>
+          <label class="item sub"><div><b data-i18n="banners_title">Hide banners and promoted items</b><p class="muted" data-i18n="banners_desc">Cosmetic hiding of masthead, feed and sidebar ads.</p></div><span class="sw"><input type="checkbox" data-k="adblock.hideBanners"><i></i></span></label>
+          <label class="item sub"><div><b data-i18n="skip_ads_title">Skip video ads that still appear</b><p class="muted" data-i18n="skip_ads_desc">Clicks “Skip”, mutes and fast-forwards the ad.</p></div><span class="sw"><input type="checkbox" data-k="adblock.skipVideoAds"><i></i></span></label>
+          <label class="item" id="shortsItem"><div><b data-i18n="shorts_title">Hide Shorts</b><p class="muted" data-i18n="shorts_desc">Removes Shorts shelves, tabs, menu entries and Shorts videos from lists.</p></div><span class="sw"><input type="checkbox" data-k="shorts.hide"><i></i></span></label>
+        </div>
+
+        <div class="card list">
+          <label class="item"><div><b data-i18n="dl_title">Dislike counter</b><p class="muted" data-i18n="dl_desc">Displays dislike counts next to the like button using Return YouTube Dislike data.</p></div><span class="sw"><input type="checkbox" data-k="dislikes.enabled"><i></i></span></label>
+          <div class="item sub"><div><b data-i18n="dl_fmt">Number format</b><p class="muted" data-i18n="dl_fmt_d">Show abbreviated counts (1.2K) or full numbers.</p></div><select data-k="dislikes.format" data-i18n-aria="dl_fmt" aria-label="Number format"><option value="compact" data-i18n="dl_fmt_compact">Compact</option><option value="exact" data-i18n="dl_fmt_exact">Exact</option></select></div>
+          <label class="item sub"><div><b data-i18n="dl_ratio">Show like/dislike bar</b><p class="muted" data-i18n="dl_ratio_d">Adds a subtle ratio bar below the like and dislike buttons.</p></div><span class="sw"><input type="checkbox" data-k="dislikes.showRatio"><i></i></span></label>
+          <div class="item sub"><div><b data-i18n="dl_attr_h">Attribution</b><p class="muted" data-i18n="dl_attr_d">Dislike data provided by Return YouTube Dislike.</p></div><a class="linkbtn" href="https://returnyoutubedislike.com" target="_blank" rel="noopener">returnyoutubedislike.com</a></div>
+          <div class="item sub"><div><b data-i18n="dl_cache">Dislike cache</b><p class="muted" data-i18n="dl_cache_d">Stored locally for 6 hours to reduce API requests.</p></div><div class="hotkey-ctl"><span id="dlCacheMsg" class="muted" role="status"></span><button type="button" id="dlClearCache" data-i18n="dl_clear_cache">Clear cache</button></div></div>
+        </div>
+      
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_ft_h">.</b></div></div><div class="as-big"><b data-st="ads">0</b><span class="muted" data-i18n="as_ft_total">.</span></div><div class="as-spark" data-spark="ads" role="img" aria-hidden="true"></div><p class="muted small as-cap" data-i18n="as_ft_days">.</p><p class="as-tip" data-i18n="as_ft_note">.</p></div></div>
+      </section>
+
+      
+
+      <section id="hiding" data-sec="hiding" data-title-key="nav_blocking" class="has-aside">
+        <h2 class="sec-h" data-i18n="nav_blocking">Blocking &amp; Hiding</h2>
+        <h3 class="sub-cat" id="blockerSubCat" data-i18n="nav_blocker" style="margin-top:0">Channel Blocker</h3>
+        <div class="card list">
+          <div class="item">
+            <div><b data-i18n="cb_title">Channel Blocker</b><p class="muted" data-i18n="cb_desc">Hide videos, Shorts, and recommendations from specific channels across YouTube.</p></div>
+            <div class="hotkey-ctl"><span class="prof-active-pill" id="blkCount">0</span><span class="sw"><input type="checkbox" data-k="channelBlocker.enabled"><i></i></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <b data-i18n="cb_add_h">Add channel to block list</b>
+          <p class="muted small" data-i18n="cb_add_d">Enter a channel ID (UC...), @handle, or YouTube channel URL.</p>
+          <div class="save">
+            <input type="text" id="blkInput" placeholder="UC... or @handle" data-i18n-ph="cb_input_ph" data-i18n-aria="cb_input_ph" aria-label="Channel ID or handle">
+            <button type="button" class="primary" id="blkAdd" data-i18n="cb_add_btn">Block channel</button>
+            <span id="blkMsg" class="muted" role="status"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd">
+            <b data-i18n="cb_list_h">Blocked channels</b>
+            <div class="hotkey-ctl">
+              <input type="search" id="blkSearch" placeholder="Filter blocked…" data-i18n-ph="cb_search_ph" data-i18n-aria="cb_search_ph" aria-label="Filter blocked channels">
+              <button type="button" id="blkClear" data-i18n="cb_clear_btn">Clear list</button>
+            </div>
+          </div>
+          <div id="blkList" class="blk-list"></div>
+        </div>
+
+        <h3 class="sub-cat" data-i18n="nav_hiding">Advanced Hiding</h3>
+        <div class="card list">
+          <div class="item">
+            <div><b data-i18n="he_title">Advanced Element Hiding</b><p class="muted" data-i18n="he_desc">Hide individual parts of the YouTube interface without breaking playback or layout.</p></div>
+            <span class="sw"><input type="checkbox" data-k="hideElements.enabled"><i></i></span>
+          </div>
+        </div>
+
+        <div class="card" id="hePresetCard" data-dep="hideElements.enabled">
+          <div class="hd"><b data-i18n="he_presets_h">Hiding presets</b></div>
+          <div id="hePresets" class="chips"></div>
+        </div>
+
+        <details class="he-det" data-he-cat="home" id="heCatHome" open>
+          <summary>
+            <span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="he_cat_home">Home &amp; Navigation</b></span>
+            <span class="he-sum-r"><span class="he-cnt" data-he-cnt="home">0/6</span><button type="button" data-he-all="home" data-i18n="he_hide_all">Hide all</button></span>
+          </summary>
+          <div class="card list" data-dep="hideElements.enabled">
+          <label class="item"><div><b data-i18n="he_homeshorts">Shorts on home page</b><p class="muted" data-i18n="he_homeshorts_d">Hides Shorts shelves on the home feed.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.homeShorts"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_homeshelves">Recommendation shelves</b><p class="muted" data-i18n="he_homeshelves_d">Hides curated recommendation shelves on the home page.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.homeShelves"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_homesections">Recommended sections</b><p class="muted" data-i18n="he_homesections_d">Hides extra recommended video sections on the home page.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.homeSections"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_homecats">Category filter bar</b><p class="muted" data-i18n="he_homecats_d">Hides topic and category chips at the top of the home feed.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.homeCategories"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_navextra">Extra navigation items</b><p class="muted" data-i18n="he_navextra_d">Hides Explore, More from YouTube, and sidebar footer links.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.navExtra"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_homethumbs">Home thumbnails</b><p class="muted" data-i18n="he_homethumbs_d">Hides recommendation thumbnails on the YouTube home feed.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.homeThumbnails"><i></i></span></label>
+        </div>
+        </details>
+
+        <details class="he-det" data-he-cat="watch" id="heCatWatch">
+          <summary>
+            <span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="he_cat_watch">Watch Page</b></span>
+            <span class="he-sum-r"><span class="he-cnt" data-he-cnt="watch">0/8</span><button type="button" data-he-all="watch" data-i18n="he_hide_all">Hide all</button></span>
+          </summary>
+          <div class="card list" data-dep="hideElements.enabled">
+          <label class="item"><div><b data-i18n="he_comments">Comments</b><p class="muted" data-i18n="he_comments_d">Hides the comments section below the video.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.comments"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_info">Video description &amp; info</b><p class="muted" data-i18n="he_info_d">Hides the description and metadata box below the video.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.videoInfo"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_sidebar">Sidebar recommendations</b><p class="muted" data-i18n="he_sidebar_d">Hides the right-hand sidebar on watch pages.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.sidebar"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_channelinfo">Channel info</b><p class="muted" data-i18n="he_channelinfo_d">Hides the channel bar below the video.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.channelInfo"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_related">Related videos</b><p class="muted" data-i18n="he_related_d">Hides related video lists and overlays.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.related"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_endscreen">End screen recommendations</b><p class="muted" data-i18n="he_endscreen_d">Hides end-screen video cards and overlays.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.endScreen"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_infocards">In-video info cards</b><p class="muted" data-i18n="he_infocards_d">Hides info cards and teasers shown during playback.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.infoCards"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_pauseoverlay">Pause suggestions overlay</b><p class="muted" data-i18n="he_pauseoverlay_d">Hides recommendation overlays shown when pausing.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.pauseOverlay"><i></i></span></label>
+        </div>
+        </details>
+
+        <details class="he-det" data-he-cat="live" id="heCatLive">
+          <summary>
+            <span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="he_cat_live">Live Streams</b></span>
+            <span class="he-sum-r"><span class="he-cnt" data-he-cnt="live">0/3</span><button type="button" data-he-all="live" data-i18n="he_hide_all">Hide all</button></span>
+          </summary>
+          <div class="card list" data-dep="hideElements.enabled">
+          <label class="item"><div><b data-i18n="he_chat">Live chat</b><p class="muted" data-i18n="he_chat_d">Hides the live chat panel on streams and premieres.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.liveChat"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_livepanels">Side info panels</b><p class="muted" data-i18n="he_livepanels_d">Hides engagement and info side panels.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.livePanels"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_liveactions">Extra live interactions</b><p class="muted" data-i18n="he_liveactions_d">Hides pinned chat banners, tickers, and live reactions.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.liveActions"><i></i></span></label>
+        </div>
+        </details>
+
+        <details class="he-det" data-he-cat="shorts" id="heCatShorts">
+          <summary>
+            <span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="he_cat_shorts">Shorts</b></span>
+            <span class="he-sum-r"><span class="he-cnt" data-he-cnt="shorts">0/6</span><button type="button" data-he-all="shorts" data-i18n="he_hide_all">Hide all</button></span>
+          </summary>
+          <div class="card list" data-dep="hideElements.enabled">
+          <label class="item"><div><b data-i18n="he_shortscomments">Shorts comments</b><p class="muted" data-i18n="he_shortscomments_d">Hides the comments button on Shorts.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.shortsComments"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_shortsinfo">Shorts info panel</b><p class="muted" data-i18n="he_shortsinfo_d">Hides the title and channel overlay on Shorts.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.shortsInfo"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_shortsrec">Shorts recommendation elements</b><p class="muted" data-i18n="he_shortsrec_d">Hides sound pivot and remix buttons on Shorts.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.shortsRecommended"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_shortslike">Shorts like/dislike buttons</b><p class="muted" data-i18n="he_shortslike_d">Hides the like and dislike buttons on Shorts.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.shortsLike"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_shortsshare">Shorts share button</b><p class="muted" data-i18n="he_shortsshare_d">Hides the share button on Shorts.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.shortsShare"><i></i></span></label>
+          <label class="item"><div><b data-i18n="he_shortssave">Shorts save button</b><p class="muted" data-i18n="he_shortssave_d">Hides the save/bookmark button on Shorts.</p></div><span class="sw"><input type="checkbox" data-k="hideElements.shortsSave"><i></i></span></label>
+        </div>
+        </details>
+
+        <div class="pg-aside">
+          <div class="card aside-card">
+            <div class="hd"><div><b data-i18n="he_aside_h">Summary</b></div></div>
+            <div class="he-as-total" id="heAsideTotal">0/23</div>
+            <p class="muted small" id="heAsideSub"></p>
+            <div class="he-as-list" id="heAsideCats"></div>
+            <button type="button" id="heReset" data-i18n="sub_reset" style="width:100%">Restore defaults</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sponsor" data-sec="sponsor" data-title-key="nav_sponsor" class="has-aside">
+        <h2 class="sec-h" data-i18n="spon_h">Sponsors and in-video promotions</h2>
+        <div class="card list">
+          <label class="item"><div><b data-i18n="spon_en_title">Detect sponsored segments</b><p class="muted" data-i18n="spon_en_desc">Looks up community-submitted segments from SponsorBlock for the video you are watching.</p></div><span class="sw"><input type="checkbox" data-k="sponsor.enabled"><i></i></span></label>
+          <div class="item"><div><b data-i18n="spon_mode_title">When a segment starts</b><p class="muted" data-i18n="spon_mode_desc">Show a skip button, or jump over it automatically.</p></div>
+            <select data-k="sponsor.mode" data-i18n-aria="spon_mode_title" aria-label="Mode"><option value="button" data-i18n="spon_mode_btn">Show skip button</option><option value="auto" data-i18n="spon_mode_auto">Skip automatically</option></select></div>
+          <div class="item col"><div><b data-i18n="spon_cats_title">Categories</b><p class="muted" data-i18n="spon_cats_desc">Segments are drawn on the progress bar in the colors below.</p></div><div id="cats" class="cats"></div></div>
+        </div>
+      
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_sp_h">.</b></div></div><div class="as-big"><b data-st="seg">0</b><span class="muted"><span data-st="sec">0s</span> <span data-i18n="as_sp_time">.</span></span></div><div class="as-spark teal" data-spark="segments" role="img" aria-hidden="true"></div><p class="muted small as-cap" data-i18n="as_ft_days">.</p></div><div class="card aside-card"><div class="hd"><div><b data-i18n="as_how_h">.</b></div></div><ol class="as-steps"><li data-i18n="as_sp_how1">.</li><li data-i18n="as_sp_how2">.</li><li data-i18n="as_sp_how3">.</li></ol></div></div>
+      </section>
+
+      <section id="playback" data-sec="playback" data-title-key="nav_playback" class="has-aside">
+        <h2 class="sec-h" data-i18n="play_h">Playback</h2>
+        <div class="card list" id="speedCard">
+          <label class="item"><div><b data-i18n="pb_sp_btn">Speed button in the player</b><p class="muted" data-i18n="pb_sp_btn_d">Adds a speed control to the player on videos and Shorts.</p></div><span class="sw"><input type="checkbox" data-k="speed.playerButton"><i></i></span></label>
+          <label class="item"><div><b data-i18n="pb_sp_rem">Remember my speed</b><p class="muted" data-i18n="pb_sp_rem_d">Use the default speed below for every video.</p></div><span class="sw"><input type="checkbox" data-k="speed.remember"><i></i></span></label>
+          <div class="item"><div><b data-i18n="pb_sp_def">Default speed</b><p class="muted" data-i18n="pb_sp_def_d">From 0.1× to 16×.</p></div><input type="number" data-k="speed.default" data-num="1" min="0.1" max="16" step="0.01"></div>
+          <div class="item"><div><b data-i18n="pb_sp_step">Hotkey step</b><p class="muted" data-i18n="pb_sp_step_d">How much [ and ] change the speed.</p></div><input type="number" data-k="speed.step" data-num="1" min="0.01" max="2" step="0.01"></div>
+          <div class="item"><div><b data-i18n="pb_sp_pre">Preset buttons</b><p class="muted" data-i18n="pb_sp_pre_d">Comma-separated list shown in the player panel.</p></div><input type="text" data-k="speed.presets" data-list="1" size="28"></div>
+          <label class="item"><div><b data-i18n="pb_keys">Keyboard shortcuts</b><p class="muted" data-i18n="pb_keys_d">Enable the shortcuts listed below.</p></div><span class="sw"><input type="checkbox" data-k="speed.hotkeys"><i></i></span></label>
+          <div class="item"><div><b data-i18n="pb_vol_max">Maximum volume boost</b><p class="muted" data-i18n="pb_vol_max_d">Multiplier cap for the volume boost control (2 to 10).</p></div><input type="number" data-k="volume.max" data-num="1" min="2" max="10" step="0.5"></div>
+          <label class="item"><div><b data-i18n="pb_vol_btn">Volume boost button in the player</b><p class="muted" data-i18n="pb_vol_btn_d">Adds a volume boost control next to the speed button.</p></div><span class="sw"><input type="checkbox" data-k="volume.playerButton"><i></i></span></label>
+          <label class="item"><div><b data-i18n="pb_lim">Limiter</b><p class="muted" data-i18n="pb_lim_d">Compresses loud peaks when boosting above 100%.</p></div><span class="sw"><input type="checkbox" data-k="volume.limiter"><i></i></span></label>
+          <label class="item"><div><b data-i18n="pb_loop_btn">Loop A-B button in the player</b><p class="muted" data-i18n="pb_loop_btn_d">Adds an A-B loop control to repeat video segments on videos and Shorts.</p></div><span class="sw"><input type="checkbox" data-k="abLoop.playerButton"><i></i></span></label>
+        </div>
+        <div class="card">
+          <b data-i18n="keys_title">Shortcuts</b>
+          <table class="keys">
+            <tr><td><kbd>]</kbd></td><td data-i18n="key_faster">Faster by one step</td></tr>
+            <tr><td><kbd>[</kbd></td><td data-i18n="key_slower">Slower by one step</td></tr>
+            <tr><td><kbd>\</kbd></td><td data-i18n="key_reset">Reset speed to 1×</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td data-i18n="key_vol">Volume boost ±10%</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>S</kbd></td><td data-i18n="key_skip">Skip the current segment</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>C</kbd></td><td data-i18n="key_cap">Capture a screenshot of the video</td></tr>
+            <tr><td><kbd id="keyCinDisp">Alt+X</kbd></td><td data-i18n="key_cin">Toggle Cinema Mode</td></tr>
+          </table>
+          <p class="muted small" data-i18n="keys_note">Browsers may mute or distort audio at very high speeds (above roughly 4×).</p>
+        </div>
+      
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="ap_title">Advanced Autoplay</b></span></summary>
+        <div class="card list">
+          <div class="item"><div><b data-i18n="ap_enable">Enable Advanced Autoplay</b><p class="muted" data-i18n="ap_desc">Fine-grained control over when YouTube starts, pauses, or advances videos.</p></div><div class="hotkey-ctl"><button type="button" id="apReset" data-i18n="sub_reset">Restore defaults</button><span class="sw"><input type="checkbox" data-k="autoplay.enabled"><i></i></span></div></div>
+          <div class="dep-group" data-dep="autoplay.enabled">
+          <label class="item"><div><b data-i18n="ap_global">Global autoplay</b><p class="muted" data-i18n="ap_global_d">Master allowance for automatic playback across YouTube.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.globalAutoplay"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_onload">Prevent autoplay on page open</b><p class="muted" data-i18n="ap_onload_d">Stops videos from starting automatically when a page loads.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.preventOnLoad"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_interact">Only after manual play</b><p class="muted" data-i18n="ap_interact_d">Allows autoplay only after you have started playback manually.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.onlyAfterInteraction"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_inactivetab">Pause when tab is inactive</b><p class="muted" data-i18n="ap_inactivetab_d">Pauses playback automatically when switching to another tab.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.pauseOnInactiveTab"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_resume">Resume when returning to tab</b><p class="muted" data-i18n="ap_resume_d">Resumes playback if Tubora paused it when you left the tab.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.resumeOnReturn"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_next">Autoplay next video</b><p class="muted" data-i18n="ap_next_d">Allows YouTube to advance automatically to the next video.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.nextVideo"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_playlist">Autoplay in playlists</b><p class="muted" data-i18n="ap_playlist_d">Independent autoplay rule when watching a playlist.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.playlistAutoplay"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_indiv">Autoplay on individual videos</b><p class="muted" data-i18n="ap_indiv_d">Independent autoplay rule for single videos outside playlists.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.individualAutoplay"><i></i></span></label>
+          <label class="item"><div><b data-i18n="ap_stopend">Stop at end of video</b><p class="muted" data-i18n="ap_stopend_d">Stops playback and cancels up-next countdown when the video ends.</p></div><span class="sw"><input type="checkbox" data-k="autoplay.stopAtEnd"><i></i></span></label>
+          </div>
+        </div>
+
+        </details>
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="sp_title">Smart Auto-Pause</b></span></summary>
+        <div class="card list">
+          <div class="item"><div><b data-i18n="sp_enable">Enable Smart Auto-Pause</b><p class="muted" data-i18n="sp_desc">Automatically pauses playback based on tab, window, or system focus.</p></div><div class="hotkey-ctl"><button type="button" id="spReset" data-i18n="sub_reset">Restore defaults</button><span class="sw"><input type="checkbox" data-k="smartPause.enabled"><i></i></span></div></div>
+          <label class="item"><div><b data-i18n="sp_tab">Pause on tab switch</b><p class="muted" data-i18n="sp_tab_d">Pauses when you switch to another browser tab.</p></div><span class="sw"><input type="checkbox" data-k="smartPause.onTabChange"><i></i></span></label>
+          <label class="item"><div><b data-i18n="sp_blur">Pause when window loses focus</b><p class="muted" data-i18n="sp_blur_d">Pauses when you click into another application.</p></div><span class="sw"><input type="checkbox" data-k="smartPause.onWindowBlur"><i></i></span></label>
+          <label class="item"><div><b data-i18n="sp_bg">Pause when system goes to background</b><p class="muted" data-i18n="sp_bg_d">Pauses when the browser or page is frozen/backgrounded.</p></div><span class="sw"><input type="checkbox" data-k="smartPause.onSystemBackground"><i></i></span></label>
+          <label class="item"><div><b data-i18n="sp_ignore_pp">Do not pause if Popup Player is open</b><p class="muted" data-i18n="sp_ignore_pp_d">Keeps playback active when the standalone Popup Player window is in use.</p></div><span class="sw"><input type="checkbox" data-k="smartPause.ignorePopupPlayer"><i></i></span></label>
+        </div>
+
+
+        </details>
+        <details class="he-det acc-det" id="plSubCat"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="pl_dash_h">Playlist Upgrade</b></span></summary>
+        <div class="card list">
+          <label class="item"><div><b data-i18n="pl_dash_h">Playlist Upgrade</b><p class="muted" data-i18n="pl_dash_d">Statistics, remaining time, reverse order, watched tracking, and batch cleanup on YouTube playlists.</p></div><span class="sw"><input type="checkbox" data-k="playlist.enabled"><i></i></span></label>
+          <div class="dep-group" data-dep="playlist.enabled">
+          <label class="item"><div><b data-i18n="pl_dash_page">Show tools on playlist pages</b><p class="muted" data-i18n="pl_dash_page_d">Adds statistics, selection, watched badges, and batch actions to /playlist pages.</p></div><span class="sw"><input type="checkbox" data-k="playlist.showOnPage"><i></i></span></label>
+          <label class="item"><div><b data-i18n="pl_dash_watch">Show remaining time in watch queue</b><p class="muted" data-i18n="pl_dash_watch_d">Displays live remaining time (adjusted for playback speed) in the watch playlist panel.</p></div><span class="sw"><input type="checkbox" data-k="playlist.showOnWatch"><i></i></span></label>
+          </div>
+        </div>
+
+        </details>
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="pc_title">Player Controls</b></span></summary>
+        <div class="card list">
+          <div class="item"><div><b data-i18n="pc_title">Player Controls</b><p class="muted" data-i18n="pc_desc">Customize visibility, order, size, opacity, and style of Tubora buttons in the player.</p></div><button type="button" id="pcReset" data-i18n="sub_reset">Restore defaults</button></div>
+          <div class="item"><div><b data-i18n="pc_size">Button size</b><p class="muted" data-i18n="pc_size_d">Scale of Tubora controls inside the YouTube player.</p></div><select data-k="playerControls.size" data-i18n-aria="pc_size" aria-label="Button size"><option value="small" data-i18n="mini_size_s">Small</option><option value="medium" data-i18n="mini_size_m">Medium</option><option value="large" data-i18n="mini_size_l">Large</option></select></div>
+          <div class="item"><div><b data-i18n="pc_opacity">Control opacity</b><p class="muted" data-i18n="pc_opacity_d">Transparency of player buttons when idle.</p></div><div class="sub-range"><input type="range" data-k="playerControls.opacity" data-num="1" min="30" max="100" step="5" data-i18n-aria="pc_opacity" aria-label="Control opacity"><output data-out="playerControls.opacity" data-unit="%"></output></div></div>
+          <div class="item"><div><b data-i18n="pc_pres">Presentation style</b><p class="muted" data-i18n="pc_pres_d">Choose how icons and labels appear in the player.</p></div><select data-k="playerControls.presentation" data-i18n-aria="pc_pres" aria-label="Presentation style"><option value="icons_text" data-i18n="pc_pres_it">Icons + labels</option><option value="icons_only" data-i18n="pc_pres_io">Icons only</option><option value="compact" data-i18n="pc_pres_cmp">Compact</option></select></div>
+          <div class="item col">
+            <div><b data-i18n="pc_order_h">Buttons &amp; order</b><p class="muted" data-i18n="pc_order_d">Toggle each button, choose visibility on small players, and reorder them.</p></div>
+            <div id="pcList" class="pc-list"></div>
+          </div>
+        </div>
+
+        </details>
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_pb_h">.</b></div></div><div class="pmc" data-pmc="playback"></div><p class="as-sub" data-i18n="as_pb_presets">.</p><div id="asPresets" class="as-chips"></div><p class="muted small as-cap" id="asStepNote"></p></div></div>
+      </section>
+
+      <section id="appearance" data-sec="appearance" data-title-key="nav_appearance" class="has-aside">
+  <h2 class="sec-h" data-i18n="nav_appearance">Appearance</h2>
+    <div class="card">
+    <div class="item">
+      <div><b data-i18n="app_preset_h">Theme presets (Dashboard + YouTube)</b><p class="muted" data-i18n="app_preset_d">One-click presets that style both the dashboard and YouTube controls together.</p></div>
+    </div>
+    <div id="appPresets" class="app-presets"></div>
+  </div>
+  <div class="card list">
+    <div class="item">
+      <div><b data-i18n="app_color_h">Accent color &amp; color wheel</b><p class="muted" data-i18n="app_color_d">Pick any accent color using the color wheel or quick swatches.</p></div>
+      <div class="app-color-ctl">
+        <input type="color" id="appColorWheel" value="#ff0033" data-i18n-aria="app_color_h" aria-label="Accent color">
+        <div id="appSwatches" class="app-swatches"></div>
+      </div>
+    </div>
+    <div class="item">
+      <div><b data-i18n="app_btn_h">Button appearance</b><p class="muted" data-i18n="app_btn_d">Choose the shape and visual style of buttons.</p></div>
+      <select data-k="appearance.buttonStyle" data-i18n-aria="app_btn_h" aria-label="Button appearance">
+        <option value="rounded" data-i18n="app_btn_rounded">Rounded</option>
+        <option value="pill" data-i18n="app_btn_pill">Pill</option>
+        <option value="square" data-i18n="app_btn_square">Square</option>
+        <option value="glass" data-i18n="app_btn_glass">Glass</option>
+        <option value="outline" data-i18n="app_btn_outline">Outline</option>
+      </select>
+    </div>
+    <label class="item">
+      <div><b data-i18n="app_yt_h">Apply theme to YouTube</b><p class="muted" data-i18n="app_yt_d">Sync accent color and button style with Tubora controls inside YouTube.</p></div>
+      <span class="sw"><input type="checkbox" data-k="appearance.applyToYoutube"><i></i></span>
+    </label>
+  </div>
+  <div class="card list">
+    <div class="item">
+      <div><b data-i18n="app_logo_h">YouTube logo</b><p class="muted" data-i18n="app_logo_d">Replace the top-left YouTube logo with a preset or your own image.</p></div>
+      <select data-k="appearance.logoMode" id="appLogoMode" data-i18n-aria="app_logo_h" aria-label="YouTube logo">
+        <option value="default" data-i18n="app_logo_default">YouTube Default</option>
+        <option value="premium" data-i18n="app_logo_premium">YouTube Premium</option>
+        <option value="tubora" data-i18n="app_logo_tubora">Tubora</option>
+        <option value="neon" data-i18n="app_logo_neon">Neon</option>
+        <option value="minimal" data-i18n="app_logo_minimal">Minimal</option>
+        <option value="custom" data-i18n="app_logo_custom">Custom image</option>
+      </select>
+    </div>
+    <div class="item">
+      <div class="app-logo-upload">
+        <input type="file" id="appLogoFile" accept="image/*" hidden>
+        <button type="button" id="appLogoBtn" class="primary" data-i18n="app_logo_upload">Upload image</button>
+        <button type="button" id="appLogoClear" data-i18n="app_logo_clear">Clear</button>
+        <img id="appLogoPreview" class="app-logo-prev" alt="" hidden>
+      </div>
+    </div>
+  </div>
+  <details class="he-det acc-det" id="pbSubCat"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav_progressbar">Progress Bar</b></span></summary>
+    <div class="card list">
+          <div class="item">
+            <div><b data-i18n="pb_en_title">Enable custom progress bar</b><p class="muted" data-i18n="pb_en_desc">Replaces YouTube’s progress bar look with custom colors, styles, and characters while keeping native seeking.</p></div>
+            <div class="hotkey-ctl"><button type="button" id="pbReset" data-i18n="pb_reset">Restore original</button><span class="sw"><input type="checkbox" data-k="progressBar.enabled"><i></i></span></div>
+          </div>
+        </div>
+
+        <div class="dep-group" data-dep="progressBar.enabled">
+        <div class="card">
+          <div class="hd"><b data-i18n="pb_preview">Live preview</b><output id="pbPreviewPct" class="muted">55%</output></div>
+          <div class="pb-preview-stage">
+            <div id="pbPreviewBox"></div>
+            <div class="pb-scrub-row"><span class="pb-scrub-lbl muted small" data-i18n="pb_scrub_hint">Drag to test</span><input type="range" id="pbPreviewRange" class="pb-scrub-range" min="0" max="100" value="55" data-i18n-aria="pb_scrub_hint" aria-label="Drag to test"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b data-i18n="pb_style">Bar style</b></div>
+          <div id="pbStyleChips" class="chips"></div>
+        </div>
+
+        <div class="card">
+          <div class="hd"><b data-i18n="pb_char">Character / indicator</b></div>
+          <div id="pbCharGrid" class="pb-char-grid"></div>
+          <div class="save" style="margin-top:12px">
+            <input type="file" id="pbFileInput" accept="image/*" hidden>
+            <button type="button" id="pbUploadBtn" data-i18n="pb_upload">Import custom image</button>
+            <button type="button" id="pbRemoveImgBtn" hidden data-i18n="pb_remove_img">Remove image</button>
+            <span id="pbMsg" class="muted" role="status"></span>
+          </div>
+        </div>
+
+        <div class="card list">
+          <div class="item"><div><b data-i18n="pb_c1">Primary color</b></div><input type="color" id="pbColor1" value="#ff0033"></div>
+          <div class="item"><div><b data-i18n="pb_c2">Secondary color</b></div><input type="color" id="pbColor2" value="#ff8800"></div>
+          <div class="item"><div><b data-i18n="pb_track">Track background</b></div><input type="color" id="pbTrack" value="#ffffff"></div>
+          <div class="item"><div><b data-i18n="pb_height">Bar thickness</b></div><div class="sub-range"><input type="range" data-k="progressBar.height" data-num="1" min="3" max="14" step="1"><output data-out="progressBar.height" data-unit=" px"></output></div></div>
+          <div class="item"><div><b data-i18n="pb_csize">Character size</b></div><div class="sub-range"><input type="range" data-k="progressBar.charSize" data-num="1" min="16" max="64" step="2"><output data-out="progressBar.charSize" data-unit=" px"></output></div></div>
+          <div class="item"><div><b data-i18n="pb_cy">Vertical position</b></div><div class="sub-range"><input type="range" data-k="progressBar.charOffsetY" data-num="1" min="-24" max="24" step="1"><output data-out="progressBar.charOffsetY" data-unit=" px"></output></div></div>
+          <label class="item"><div><b data-i18n="pb_anim">Animations</b><p class="muted" data-i18n="pb_anim_d">Enable smooth motion and glow effects.</p></div><span class="sw"><input type="checkbox" data-k="progressBar.animated"><i></i></span></label>
+          <div class="item"><div><b data-i18n="pb_shorts">Apply on Shorts</b><p class="muted" data-i18n="pb_shorts_d">Also customize the progress line on YouTube Shorts.</p><button type="button" class="xref-link" data-go="hiding#heCatShorts" data-xref-sec="nav_hiding"></button></div><span class="sw"><input type="checkbox" data-k="progressBar.onShorts"><i></i></span></div>
+        </div>
+        </div>
+  </details>
+  <details class="he-det acc-det" id="thSubCat"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="nav_themes">Tubora Themes</b></span></summary>
+    <div class="card" style="padding:10px 14px">
+          <div class="tabs" id="thTabs" role="tablist">
+            <button type="button" role="tab" data-thtab="library" class="active" data-i18n="th_tab_lib">Library</button>
+            <button type="button" role="tab" data-thtab="installed" data-i18n="th_tab_inst">Installed</button>
+            <button type="button" role="tab" data-thtab="favorites" data-i18n="th_tab_favs">Favorites</button>
+            <button type="button" role="tab" data-thtab="editor" data-i18n="th_tab_edit">Editor</button>
+            <button type="button" role="tab" data-thtab="import" data-i18n="th_tab_imp">Import</button>
+            <button type="button" role="tab" data-thtab="export" data-i18n="th_tab_exp">Export</button>
+          </div>
+        </div>
+
+        <div class="th-pane" data-thpane="library">
+          <div class="card">
+            <div class="hd">
+              <b data-i18n="th_lib_h">Theme library</b>
+              <input type="search" id="thSearch" class="th-search" placeholder="Search themes…" data-i18n-ph="th_search_ph" data-i18n-aria="th_search_ph" aria-label="Search themes">
+            </div>
+            <div id="thCats" class="chips" style="margin-bottom:14px"></div>
+            <div id="thGrid" class="th-grid"></div>
+          </div>
+        </div>
+
+        <div class="th-pane" data-thpane="installed" hidden>
+          <div class="card">
+            <div class="hd"><b data-i18n="th_tab_inst">Installed themes</b></div>
+            <div id="thInstalledGrid" class="th-grid"></div>
+          </div>
+        </div>
+
+        <div class="th-pane" data-thpane="favorites" hidden>
+          <div class="card">
+            <div class="hd"><b data-i18n="th_tab_favs">Favorite themes</b></div>
+            <div id="thFavGrid" class="th-grid"></div>
+          </div>
+        </div>
+
+        <div class="th-pane" data-thpane="editor" hidden>
+          <div class="card">
+            <div class="hd"><b data-i18n="pb_preview">Live preview</b><output id="thEdPct" class="muted">55%</output></div>
+            <div class="pb-preview-stage">
+              <div id="thEdPreview"></div>
+              <input type="range" id="thEdScrub" min="0" max="100" value="55" aria-label="Preview progress">
+            </div>
+          </div>
+          <div class="card list">
+            <div class="item"><div><b data-i18n="th_ed_name">Theme name</b></div><input type="text" id="thEdName" maxlength="48" style="width:220px"></div>
+            <div class="item"><div><b data-i18n="th_ed_cat">Category</b></div><select id="thEdCat"></select></div>
+            <div class="item"><div><b data-i18n="pb_style">Bar style</b></div><select id="thEdStyle"></select></div>
+            <div class="item"><div><b data-i18n="pb_char">Character</b></div><div class="hotkey-ctl"><select id="thEdChar"></select><input type="file" id="thEdCharFile" accept=".png,.gif,.webp,.svg,image/*" hidden><button type="button" id="thEdCharBtn" data-i18n="pb_upload">Import image</button></div></div>
+            <div class="item"><div><b data-i18n="pb_c1">Primary color</b></div><input type="color" id="thEdC1" value="#ff0033"></div>
+            <div class="item"><div><b data-i18n="pb_c2">Secondary color</b></div><input type="color" id="thEdC2" value="#ff8800"></div>
+            <div class="item"><div><b data-i18n="pb_track">Track background</b></div><input type="color" id="thEdTrack" value="#ffffff"></div>
+            <div class="item"><div><b data-i18n="pb_height">Bar thickness</b></div><div class="sub-range"><input type="range" id="thEdHeight" min="3" max="14" step="1"><output id="thEdHeightOut">5 px</output></div></div>
+            <div class="item"><div><b data-i18n="pb_csize">Character size</b></div><div class="sub-range"><input type="range" id="thEdCsize" min="16" max="64" step="2"><output id="thEdCsizeOut">28 px</output></div></div>
+            <div class="item"><div><b data-i18n="pb_cy">Vertical position</b></div><div class="sub-range"><input type="range" id="thEdCy" min="-24" max="24" step="1"><output id="thEdCyOut">0 px</output></div></div>
+            <label class="item"><div><b data-i18n="pb_anim">Animations</b></div><span class="sw"><input type="checkbox" id="thEdAnim" checked><i></i></span></label>
+            <div class="item col"><div><b data-i18n="th_ed_css">Custom CSS (optional, validated)</b><p class="muted" data-i18n="th_ed_css_d">Only safe local progress bar rules are allowed; external URLs and scripts are blocked.</p></div><textarea id="thEdCss" class="th-css-area" rows="3" placeholder=".ytx-pbar-fill { border-radius: 4px; }"></textarea></div>
+          </div>
+          <div class="card btns">
+            <button type="button" class="primary" id="thEdSave" data-i18n="th_ed_save">Save custom theme</button>
+            <button type="button" id="thEdApply" data-i18n="th_apply">Apply</button>
+            <span id="thEdMsg" class="muted" role="status"></span>
+          </div>
+        </div>
+
+        <div class="th-pane" data-thpane="import" hidden>
+          <div class="card">
+            <b data-i18n="th_tab_imp">Import theme</b>
+            <p class="muted small" data-i18n="th_imp_desc">Supports .zip, .json, .css, .png, .gif, .webp, and sanitized .svg files. All files are validated locally before installation.</p>
+            <div id="thDropZone" class="th-dropzone">
+              <p class="muted" data-i18n="th_drop_hint">Drag &amp; drop a theme file here, or choose from your device.</p>
+              <input type="file" id="thImpFile" accept=".zip,.json,.css,.png,.gif,.webp,.svg" hidden>
+              <button type="button" class="primary" id="thImpBtn" data-i18n="th_imp_btn">Choose file</button>
+            </div>
+            <p id="thImpMsg" class="muted" role="status" style="margin-top:10px"></p>
+          </div>
+        </div>
+
+        <div class="th-pane" data-thpane="export" hidden>
+          <div class="card">
+            <b data-i18n="th_tab_exp">Export theme</b>
+            <p class="muted small" data-i18n="th_exp_desc">Export any custom or built-in theme as a .zip package or .json file to share locally.</p>
+            <div class="save" style="margin-top:12px">
+              <select id="thExportSel" style="min-width:220px"></select>
+              <button type="button" class="primary" id="thExpZip" data-i18n="th_exp_zip">Export .ZIP</button>
+              <button type="button" id="thExpJson" data-i18n="th_exp_json">Export .JSON</button>
+            </div>
+          </div>
+        </div>
+  </details>
+  <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_ap_h">.</b></div></div><div class="pmc" data-pmc="appearance"></div><p class="muted small as-cap" id="asSyncNote" hidden data-i18n="as_ap_off">.</p></div></div>
+      </section>
+
+<section id="subtitles" data-sec="subtitles" data-title-key="nav_subs_tr" class="has-aside">
+  <h2 class="sec-h" data-i18n="nav_subs_tr">Subtitles &amp; Transcript</h2>
+
+  <div class="card list">
+    <label class="item"><div><b data-i18n="sub_enable_h">Customize subtitles</b><p class="muted" data-i18n="sub_enable_d">.</p></div><span class="sw"><input type="checkbox" data-k="subtitles.enabled"><i></i></span></label>
+  </div>
+
+  <div class="pg-aside pin"><div class="card sub-prev-card aside-card" data-keywords="preview">
+    <div class="hd"><b data-i18n="sub_preview_h">Live preview</b><button type="button" id="subReset" data-i18n="sub_reset">Restore defaults</button></div>
+    <div class="sub-stage" id="subStage" aria-hidden="true">
+      <div class="sub-win"><span class="sub-line"><span class="sub-seg" data-i18n="sub_prev_l1">.</span></span><span class="sub-line"><span class="sub-seg" data-i18n="sub_prev_l2">.</span></span></div>
+    </div>
+    <p class="muted small sub-note" id="subOffNote" hidden data-i18n="sub_off_note">.</p>
+  </div></div>
+
+
+  <h3 class="sub-cat" data-i18n="sub_cat_text">Text</h3>
+  <div class="card list" data-dep="subtitles.enabled">
+      <div class="item"><div><b data-i18n="sub_family">.</b><p class="muted" data-i18n="sub_family_d">.</p></div><select data-k="subtitles.family" data-i18n-aria="sub_family" aria-label="sub_family"><option value="default" data-i18n="sub_font_default">default</option><option value="sans" data-i18n="sub_font_sans">sans</option><option value="humanist" data-i18n="sub_font_humanist">humanist</option><option value="wide" data-i18n="sub_font_wide">wide</option><option value="serif" data-i18n="sub_font_serif">serif</option><option value="mono" data-i18n="sub_font_mono">mono</option><option value="casual" data-i18n="sub_font_casual">casual</option></select></div>
+      <div class="item"><div><b data-i18n="sub_size">.</b><p class="muted" data-i18n="sub_size_d">.</p></div><div class="sub-range"><input type="range" data-k="subtitles.size" data-num="1" min="50" max="300" step="5" data-i18n-aria="sub_size" aria-label="sub_size"><span class="num-edit"><input type="number" class="slider-num" data-out-input="subtitles.size" min="50" max="300" step="5"><span class="num-unit">%</span></span></div></div>
+      <div class="item"><div><b data-i18n="sub_weight">.</b><p class="muted" data-i18n="sub_weight_d">.</p></div><select data-k="subtitles.weight" data-num="1" data-i18n-aria="sub_weight" aria-label="sub_weight"><option value="300" data-i18n="sub_w300">300</option><option value="400" data-i18n="sub_w400">400</option><option value="500" data-i18n="sub_w500">500</option><option value="600" data-i18n="sub_w600">600</option><option value="700" data-i18n="sub_w700">700</option><option value="800" data-i18n="sub_w800">800</option></select></div>
+      <div class="item"><div><b data-i18n="sub_color">.</b><p class="muted" data-i18n="sub_color_d">.</p></div><input type="color" class="sub-color" data-k="subtitles.color" data-i18n-aria="sub_color" aria-label="sub_color"></div>
+      <div class="item"><div><b data-i18n="sub_align">.</b><p class="muted" data-i18n="sub_align_d">.</p></div><select data-k="subtitles.align" data-i18n-aria="sub_align" aria-label="sub_align"><option value="left" data-i18n="sub_align_left">left</option><option value="center" data-i18n="sub_align_center">center</option><option value="right" data-i18n="sub_align_right">right</option></select></div>
+  </div>
+
+  <h3 class="sub-cat" data-i18n="sub_cat_bg">Background</h3>
+  <div class="card list" data-dep="subtitles.enabled">
+      <div class="item"><div><b data-i18n="sub_bgcolor">.</b><p class="muted" data-i18n="sub_bgcolor_d">.</p></div><input type="color" class="sub-color" data-k="subtitles.bgColor" data-i18n-aria="sub_bgcolor" aria-label="sub_bgcolor"></div>
+      <div class="item"><div><b data-i18n="sub_bgop">.</b><p class="muted" data-i18n="sub_bgop_d">.</p></div><div class="sub-range"><input type="range" data-k="subtitles.bgOpacity" data-num="1" min="0" max="100" step="1" data-i18n-aria="sub_bgop" aria-label="sub_bgop"><span class="num-edit"><input type="number" class="slider-num" data-out-input="subtitles.bgOpacity" min="0" max="100" step="1"><span class="num-unit">%</span></span></div></div>
+  </div>
+
+  <h3 class="sub-cat" data-i18n="sub_cat_fx">Outline &amp; shadow</h3>
+  <div class="card list" data-dep="subtitles.enabled">
+      <div class="item"><div><b data-i18n="sub_olcolor">.</b><p class="muted" data-i18n="sub_olcolor_d">.</p></div><input type="color" class="sub-color" data-k="subtitles.outlineColor" data-i18n-aria="sub_olcolor" aria-label="sub_olcolor"></div>
+      <div class="item"><div><b data-i18n="sub_olwidth">.</b><p class="muted" data-i18n="sub_olwidth_d">.</p></div><div class="sub-range"><input type="range" data-k="subtitles.outlineWidth" data-num="1" min="0" max="4" step="0.5" data-i18n-aria="sub_olwidth" aria-label="sub_olwidth"><span class="num-edit"><input type="number" class="slider-num" data-out-input="subtitles.outlineWidth" min="0" max="4" step="0.5"><span class="num-unit">px</span></span></div></div>
+      <div class="item"><div><b data-i18n="sub_shcolor">.</b><p class="muted" data-i18n="sub_shcolor_d">.</p></div><input type="color" class="sub-color" data-k="subtitles.shadowColor" data-i18n-aria="sub_shcolor" aria-label="sub_shcolor"></div>
+      <div class="item"><div><b data-i18n="sub_shblur">.</b><p class="muted" data-i18n="sub_shblur_d">.</p></div><div class="sub-range"><input type="range" data-k="subtitles.shadowBlur" data-num="1" min="0" max="12" step="1" data-i18n-aria="sub_shblur" aria-label="sub_shblur"><span class="num-edit"><input type="number" class="slider-num" data-out-input="subtitles.shadowBlur" min="0" max="12" step="1"><span class="num-unit">px</span></span></div></div>
+      <div class="item"><div><b data-i18n="sub_shoff">.</b><p class="muted" data-i18n="sub_shoff_d">.</p></div><div class="sub-range"><input type="range" data-k="subtitles.shadowOffset" data-num="1" min="0" max="8" step="1" data-i18n-aria="sub_shoff" aria-label="sub_shoff"><span class="num-edit"><input type="number" class="slider-num" data-out-input="subtitles.shadowOffset" min="0" max="8" step="1"><span class="num-unit">px</span></span></div></div>
+  </div>
+
+  <h3 class="sub-cat" data-i18n="sub_cat_pos">Position</h3>
+  <div class="card list" data-dep="subtitles.enabled">
+      <div class="item"><div><b data-i18n="sub_pos">.</b><p class="muted" data-i18n="sub_pos_d">.</p></div><div class="sub-range"><input type="range" data-k="subtitles.position" data-num="1" min="-10" max="40" step="1" data-i18n-aria="sub_pos" aria-label="sub_pos"><span class="num-edit"><input type="number" class="slider-num" data-out-input="subtitles.position" min="-10" max="40" step="1"><span class="num-unit">%</span></span></div></div>
+  </div>
+
+  <h3 class="sub-cat" id="trSubCat" data-i18n="nav_transcript">Transcript</h3>
+  <div class="card list">
+          <label class="item"><div><b data-i18n="tr_en_title">Enable transcript system</b><p class="muted" data-i18n="tr_en_desc">Adds a side panel with synchronized, searchable, and clickable YouTube transcripts.</p></div><span class="sw"><input type="checkbox" data-k="transcript.enabled"><i></i></span></label>
+          <div class="dep-group" data-dep="transcript.enabled">
+          <label class="item sub"><div><b data-i18n="tr_auto_open">Open automatically on videos</b><p class="muted" data-i18n="tr_auto_open_d">Automatically opens the transcript panel when opening a video.</p></div><span class="sw"><input type="checkbox" data-k="transcript.autoOpen"><i></i></span></label>
+          <label class="item sub"><div><b data-i18n="tr_autoscroll">Auto-scroll with video</b><p class="muted" data-i18n="tr_autoscroll_d">Keeps the active line centered as playback advances.</p></div><span class="sw"><input type="checkbox" data-k="transcript.autoScroll"><i></i></span></label>
+          <label class="item sub"><div><b data-i18n="tr_show_ts">Show timestamps</b><p class="muted" data-i18n="tr_show_ts_d">Display time badges next to each transcript line.</p></div><span class="sw"><input type="checkbox" data-k="transcript.showTimestamps"><i></i></span></label>
+          <label class="item sub"><div><b data-i18n="tr_copy_ts">Include timestamps when copying</b><p class="muted" data-i18n="tr_copy_ts_d">Include [mm:ss] timestamps when using Copy all.</p></div><span class="sw"><input type="checkbox" data-k="transcript.copyTimestamps"><i></i></span></label>
+          <label class="item sub"><div><b data-i18n="tr_prefer_auto">Prefer auto-generated captions</b><p class="muted" data-i18n="tr_prefer_auto_d">Select automatic captions first when multiple tracks exist.</p></div><span class="sw"><input type="checkbox" data-k="transcript.preferAuto"><i></i></span></label>
+          <div class="item sub">
+            <div><b data-i18n="tr_pref_lang">Preferred language</b><p class="muted" data-i18n="tr_pref_lang_d">Language to select by default when available.</p></div>
+            <select data-k="transcript.preferredLang" data-i18n-aria="tr_pref_lang" aria-label="Preferred language">
+              <option value="auto" data-i18n="lang_auto">Automatic</option>
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="it">Italiano</option>
+              <option value="ru">Русский</option>
+              <option value="ja">日本語</option>
+            </select>
+          </div>
+          <div class="item sub">
+            <div><b data-i18n="tr_width">Panel width</b><p class="muted" data-i18n="tr_width_d">Default width of the transcript side panel.</p></div>
+            <div class="sub-range"><input type="range" data-k="transcript.width" data-num="1" min="260" max="680" step="10" data-i18n-aria="tr_width" aria-label="Panel width"><span class="num-edit"><input type="number" class="slider-num" data-out-input="transcript.width" min="260" max="680" step="10"><span class="num-unit">px</span></span></div>
+          </div>
+          </div>
+        </div>
+</section>
+
+      <section id="video" data-sec="video" data-title-key="nav_video" class="has-aside">
+        <h2 class="sec-h" data-i18n="vid_h">Video</h2>
+
+        <div class="card list" id="ambCard">
+          <label class="item"><div><b data-i18n="amb_title">Ambient light</b><p class="muted" data-i18n="amb_desc">Spreads the colors at the edges of the picture outwards as beams of light around the player. Works on watch pages.</p></div><span class="sw"><input type="checkbox" data-k="ambient.enabled"><i></i></span></label>
+          <div class="dep-group" data-dep="ambient.enabled">
+          <div class="item"><div><b data-i18n="amb_mode">Light style</b><p class="muted" data-i18n="amb_mode_d">Beams spread the colors of the picture edges outwards. Glow shows the whole picture as a soft blur.</p></div><select data-k="ambient.mode" data-i18n-aria="amb_mode" aria-label="Light style"><option value="beams" data-i18n="amb_mode_beams">Beams from the edges</option><option value="glow" data-i18n="amb_mode_glow">Soft glow</option><option value="cone" data-i18n="amb_mode_cone">3D dispersion cone (flashlight)</option></select></div>
+          <div class="item"><div><b data-i18n="amb_intensity">Intensity</b><p class="muted" data-i18n="amb_intensity_d">How strong the glow looks.</p></div><input type="range" style="width:170px" data-k="ambient.intensity" data-num="1" min="0.1" max="1" step="0.05" data-i18n-aria="amb_intensity" aria-label="Intensity"></div>
+          <div class="item"><div><b data-i18n="amb_blur">Blur</b><p class="muted" data-i18n="amb_blur_d">Higher values give a softer, more diffuse light.</p></div><input type="range" style="width:170px" data-k="ambient.blur" data-num="1" min="0" max="120" step="2" data-i18n-aria="amb_blur" aria-label="Blur"></div>
+          <div class="item"><div><b data-i18n="amb_sat">Color saturation</b><p class="muted" data-i18n="amb_sat_d">Makes the glow colors more or less vivid.</p></div><input type="range" style="width:170px" data-k="ambient.saturation" data-num="1" min="0.5" max="3" step="0.1" data-i18n-aria="amb_sat" aria-label="Color saturation"></div>
+          <div class="item"><div><b data-i18n="amb_spread">Glow size</b><p class="muted" data-i18n="amb_spread_d">How far the light spreads around the player.</p></div><input type="range" style="width:170px" data-k="ambient.spread" data-num="1" min="1.05" max="1.9" step="0.05" data-i18n-aria="amb_spread" aria-label="Glow size"></div>
+          </div>
+        </div>
+
+        <div class="card list" id="miniCard">
+          <label class="item"><div><b data-i18n="mini_title">Mini player</b><p class="muted" data-i18n="mini_desc">When you scroll past the video, it keeps playing in a floating window you can drag anywhere, so you can read the comments without losing it. Click the window to pause or play.</p></div><span class="sw"><input type="checkbox" data-k="miniplayer.enabled"><i></i></span></label>
+          <div class="item"><div><b data-i18n="mini_size">Mini player size</b><p class="muted" data-i18n="mini_size_d">Width of the floating window.</p></div><select data-k="miniplayer.size" data-i18n-aria="mini_size" aria-label="Mini player size"><option value="small" data-i18n="mini_size_s">Small</option><option value="medium" data-i18n="mini_size_m">Medium</option><option value="large" data-i18n="mini_size_l">Large</option></select></div>
+          <div class="item"><div><b data-i18n="mini_pos">Mini player position</b><p class="muted" data-i18n="mini_pos_d">Which corner of the screen it floats in.</p></div><select data-k="miniplayer.position" data-i18n-aria="mini_pos" aria-label="Mini player position"><option value="br" data-i18n="mini_pos_br">Bottom right</option><option value="bl" data-i18n="mini_pos_bl">Bottom left</option><option value="tr" data-i18n="mini_pos_tr">Top right</option><option value="tl" data-i18n="mini_pos_tl">Top left</option></select></div>
+        </div>
+
+        <div class="card list" id="qualityCard">
+          <label class="item"><div><b data-i18n="q_title">Preferred video quality</b><p class="muted" data-i18n="q_desc">Picks a quality automatically every time a video opens. YouTube does not offer every option on every video.</p></div><span class="sw"><input type="checkbox" data-k="quality.enabled"><i></i></span></label>
+          <div class="item"><div><b data-i18n="q_mode">Mode</b><p class="muted" data-i18n="q_mode_d">Pick a resolution, the highest or lowest available, or leave the resolution alone and only set the frame rate. With highest or lowest, the frame rate below narrows the choice first (for example the highest quality with 30 fps).</p></div><select data-k="quality.mode" data-i18n-aria="q_mode" aria-label="Mode"><option value="auto" data-i18n="q_mode_auto">No resolution preference (frame rate only)</option><option value="resolution" data-i18n="q_mode_res">Preferred resolution</option><option value="max" data-i18n="q_mode_max">Highest available</option><option value="min" data-i18n="q_mode_min">Lowest available</option></select></div>
+          <div class="item"><div><b data-i18n="q_res">Resolution</b><p class="muted" data-i18n="q_res_d">Used only with "Preferred resolution". If it is not offered, the closest lower one is used.</p></div><select data-k="quality.resolution" data-num="1" data-i18n-aria="q_res" aria-label="Resolution"><option value="144">144p</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p (HD)</option><option value="1080">1080p (Full HD)</option><option value="1440">1440p (2K)</option><option value="2160">2160p (4K)</option><option value="4320">4320p (8K)</option></select></div>
+          <div class="item"><div><b data-i18n="q_fps">Frame rate</b><p class="muted" data-i18n="q_fps_d">Applied at the chosen resolution when the video offers it.</p></div><select data-k="quality.fps" data-i18n-aria="q_fps" aria-label="Frame rate"><option value="any" data-i18n="q_fps_any">No preference</option><option value="60" data-i18n="q_fps_60">Prefer 60 fps</option><option value="30" data-i18n="q_fps_30">Prefer 30 fps</option></select></div>
+        </div>
+
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="cap_title">Screenshot</b></span></summary>
+        <div class="card list" id="capCard">
+          <div class="item col"><div><b data-i18n="cap_title">Screenshot</b><p class="muted" data-i18n="cap_desc">Captures the current frame at the full video resolution. Use the camera button in the player or the Alt + C shortcut.</p></div></div>
+          <label class="item"><div><b data-i18n="cap_btn">Screenshot button in the player</b><p class="muted" data-i18n="cap_btn_d">Adds a camera button next to the volume button (videos and Shorts).</p></div><span class="sw"><input type="checkbox" data-k="capture.playerButton"><i></i></span></label>
+          <div class="item"><div><b data-i18n="cap_fmt">Image format</b><p class="muted" data-i18n="cap_fmt_d">PNG keeps every detail, JPEG makes smaller files.</p></div><select data-k="capture.format" data-i18n-aria="cap_fmt" aria-label="Image format"><option value="png" data-i18n="cap_fmt_png">PNG (lossless)</option><option value="jpeg" data-i18n="cap_fmt_jpg">JPEG (smaller)</option></select></div>
+          <div class="item"><div><b data-i18n="cap_act">When capturing</b><p class="muted" data-i18n="cap_act_d">Choose what happens with the image.</p></div><select data-k="capture.action" data-i18n-aria="cap_act" aria-label="When capturing"><option value="download" data-i18n="cap_act_dl">Download the file</option><option value="clipboard" data-i18n="cap_act_cp">Copy to clipboard</option><option value="both" data-i18n="cap_act_both">Download and copy</option></select></div>
+        </div>
+      
+        </details>
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="cin_title">Cinema mode</b></span></summary>
+        <div class="card list">
+          <div class="item"><div><b data-i18n="cin_title">Cinema mode</b><p class="muted" data-i18n="cin_desc">Dims the rest of the page so the video player stands out.</p></div><button type="button" id="cinReset" data-i18n="sub_reset">Restore defaults</button></div>
+          <label class="item"><div><b data-i18n="cin_enable">Enable cinema mode</b><p class="muted" data-i18n="cin_enable_d">Dims everything outside the player on watch pages.</p></div><span class="sw"><input type="checkbox" data-k="cinema.enabled"><i></i></span></label>
+          <label class="item"><div><b data-i18n="cin_auto">Activate automatically</b><p class="muted" data-i18n="cin_auto_d">Turns on cinema mode automatically whenever you open a video.</p></div><span class="sw"><input type="checkbox" data-k="cinema.autoOnOpen"><i></i></span></label>
+          <label class="item"><div><b data-i18n="cin_btn">Cinema button in the player</b><p class="muted" data-i18n="cin_btn_d">Adds a quick toggle button to the YouTube player controls.</p></div><span class="sw"><input type="checkbox" data-k="cinema.playerButton"><i></i></span></label>
+          <div class="item"><div><b data-i18n="cin_opacity">Dimming intensity</b><p class="muted" data-i18n="cin_opacity_d">How dark the background overlay appears.</p></div><div class="sub-range"><input type="range" data-k="cinema.opacity" data-num="1" min="10" max="98" step="1" data-i18n-aria="cin_opacity" aria-label="Dimming intensity"><span class="num-edit"><input type="number" class="slider-num" data-out-input="cinema.opacity" min="10" max="98" step="1"><span class="num-unit">%</span></span></div></div>
+          <div class="item"><div><b data-i18n="cin_color">Backdrop color</b><p class="muted" data-i18n="cin_color_d">Color of the dimmed background layer.</p></div><input type="color" class="sub-color" data-k="cinema.color" data-i18n-aria="cin_color" aria-label="Backdrop color"></div>
+          <div class="item"><div><b data-i18n="cin_hotkey">Keyboard shortcut</b><p class="muted" data-i18n="cin_hotkey_d">Press Esc to exit cinema mode at any time.</p></div><div class="hotkey-ctl"><button type="button" id="cinHotkeyBtn">Alt+X</button><button type="button" id="cinHotkeyReset" data-i18n="ct_sp_reset">Reset</button></div></div>
+        </div>
+
+        </details>
+        <details class="he-det acc-det" id="vfSubCat"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="vf_title">Video Filters</b></span></summary>
+        <div class="card list">
+          <label class="item"><div><b data-i18n="vf_enable">Enable video filters</b><p class="muted" data-i18n="vf_desc">Apply real-time visual adjustments directly to the video without affecting subtitles or controls.</p></div><span class="sw"><input type="checkbox" data-k="videoFilters.enabled"><i></i></span></label>
+        </div>
+
+        <div class="card" id="vfPresetCard" data-dep="videoFilters.enabled">
+          <div class="hd"><b data-i18n="vf_presets">Presets</b><button type="button" id="vfReset" data-i18n="sub_reset">Restore defaults</button></div>
+          <div id="vfChips" class="chips"></div>
+          <div class="save" style="margin-top:12px">
+            <input type="text" id="vfPresetName" maxlength="30" placeholder="Preset name" data-i18n-ph="eq_name_ph" data-i18n-aria="eq_name_ph" aria-label="Preset name">
+            <button type="button" class="primary" id="vfSave" data-i18n="eq_save_btn">Save as new</button>
+            <button type="button" id="vfUpdate" hidden data-i18n="eq_upd_btn">Update current preset</button>
+            <span id="vfMsg" class="muted" role="status"></span>
+          </div>
+        </div>
+
+        <div class="card list" data-dep="videoFilters.enabled">
+          <div class="item"><div><b data-i18n="vf_brightness">Brightness</b><p class="muted" data-i18n="vf_brightness_d">Adjusts overall video lightness.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.brightness" data-num="1" min="50" max="200" step="1" data-i18n-aria="vf_brightness" aria-label="Brightness"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.brightness" min="50" max="200" step="1"><span class="num-unit">%</span></span></div></div>
+          <div class="item"><div><b data-i18n="vf_contrast">Contrast</b><p class="muted" data-i18n="vf_contrast_d">Adjusts the difference between light and dark areas.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.contrast" data-num="1" min="50" max="200" step="1" data-i18n-aria="vf_contrast" aria-label="Contrast"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.contrast" min="50" max="200" step="1"><span class="num-unit">%</span></span></div></div>
+          <div class="item"><div><b data-i18n="vf_saturation">Saturation</b><p class="muted" data-i18n="vf_saturation_d">Controls color intensity.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.saturation" data-num="1" min="0" max="200" step="1" data-i18n-aria="vf_saturation" aria-label="Saturation"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.saturation" min="0" max="200" step="1"><span class="num-unit">%</span></span></div></div>
+          <div class="item"><div><b data-i18n="vf_grayscale">Grayscale</b><p class="muted" data-i18n="vf_grayscale_d">Converts the video toward black and white.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.grayscale" data-num="1" min="0" max="100" step="1" data-i18n-aria="vf_grayscale" aria-label="Grayscale"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.grayscale" min="0" max="100" step="1"><span class="num-unit">%</span></span></div></div>
+          <div class="item"><div><b data-i18n="vf_sepia">Sepia</b><p class="muted" data-i18n="vf_sepia_d">Adds a warm vintage tone.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.sepia" data-num="1" min="0" max="100" step="1" data-i18n-aria="vf_sepia" aria-label="Sepia"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.sepia" min="0" max="100" step="1"><span class="num-unit">%</span></span></div></div>
+          <div class="item"><div><b data-i18n="vf_hue">Hue</b><p class="muted" data-i18n="vf_hue_d">Shifts the color spectrum.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.hue" data-num="1" min="-180" max="180" step="1" data-i18n-aria="vf_hue" aria-label="Hue"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.hue" min="-180" max="180" step="1"><span class="num-unit">°</span></span></div></div>
+          <div class="item"><div><b data-i18n="vf_blur">Blur</b><p class="muted" data-i18n="vf_blur_d">Softens the video image.</p></div><div class="sub-range"><input type="range" data-k="videoFilters.blur" data-num="1" min="0" max="20" step="0.5" data-i18n-aria="vf_blur" aria-label="Blur"><span class="num-edit"><input type="number" class="slider-num" data-out-input="videoFilters.blur" min="0" max="20" step="0.5"><span class="num-unit">px</span></span></div></div>
+        </div>
+
+        </details>
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="pp_title">Popup Player</b></span></summary>
+        <div class="card list" id="ppCard">
+          <div class="item"><div><b data-i18n="pp_title">Popup Player</b><p class="muted" data-i18n="pp_desc">Opens the current video in a standalone, resizable browser window.</p></div><button type="button" id="ppCloseBtn" data-i18n="pp_close">Close window</button></div>
+          <div class="item"><div><b data-i18n="pp_size">Window size preset</b><p class="muted" data-i18n="pp_size_d">Initial size when opening the Popup Player window.</p></div><select data-k="popupPlayer.size" data-i18n-aria="pp_size" aria-label="Window size preset"><option value="small">480 × 270</option><option value="medium">640 × 360</option><option value="large">854 × 480</option><option value="custom" data-i18n="app_logo_custom">Custom</option></select></div>
+          <div class="item" id="ppCustomRow"><div><b data-i18n="pp_custom_dim">Custom dimensions</b><p class="muted" data-i18n="pp_custom_dim_d">Width and height in pixels (320–1920 × 200–1080).</p></div><div class="hotkey-ctl"><input type="number" data-k="popupPlayer.width" data-num="1" min="320" max="1920" step="10" style="width:82px"><span>×</span><input type="number" data-k="popupPlayer.height" data-num="1" min="200" max="1080" step="10" style="width:82px"></div></div>
+        </div>
+
+        </details>
+        <details class="he-det acc-det"><summary><span class="he-sum-l"><svg class="he-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i18n="vt_title">Video Rotation &amp; Flip</b></span></summary>
+        <div class="card list">
+          <div class="item"><div><b data-i18n="vt_title">Video Rotation &amp; Flip</b><p class="muted" data-i18n="vt_desc">Rotate or mirror only the video image without distorting aspect ratio or affecting controls.</p></div><button type="button" id="vtReset" data-i18n="sub_reset">Restore defaults</button></div>
+          <label class="item"><div><b data-i18n="vt_persist">Remember across videos</b><p class="muted" data-i18n="vt_persist_d">Keep orientation when switching videos (off = current video only).</p></div><span class="sw"><input type="checkbox" data-k="videoTransform.persist"><i></i></span></label>
+          <div class="item"><div><b data-i18n="vt_rotate">Rotation</b><p class="muted" data-i18n="vt_rotate_d">Rotate the video in 90-degree steps.</p></div><div class="hotkey-ctl" id="vtRotBtns"><button type="button" data-rot="0">0°</button><button type="button" data-rot="90">90°</button><button type="button" data-rot="180">180°</button><button type="button" data-rot="270">270°</button></div></div>
+          <label class="item"><div><b data-i18n="vt_fliph">Flip horizontal</b><p class="muted" data-i18n="vt_fliph_d">Mirrors the video left-to-right.</p></div><span class="sw"><input type="checkbox" data-k="videoTransform.flipH"><i></i></span></label>
+          <label class="item"><div><b data-i18n="vt_flipv">Flip vertical</b><p class="muted" data-i18n="vt_flipv_d">Mirrors the video upside down.</p></div><span class="sw"><input type="checkbox" data-k="videoTransform.flipV"><i></i></span></label>
+        </div>
+
+        </details>
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_how_h">.</b></div></div><div class="as-sect"><b data-i18n="amb_title">.</b><p class="muted small" data-i18n="as_vd_amb">.</p></div><div class="as-sect"><b data-i18n="mini_title">.</b><p class="muted small" data-i18n="as_vd_mini">.</p></div><div class="as-sect"><b data-i18n="q_title">.</b><p class="muted small" data-i18n="as_vd_q">.</p></div></div></div>
+      </section>
+
+      <section id="equalizer" data-sec="equalizer" data-title-key="nav_equalizer" class="has-aside">
+        <h2 class="sec-h" data-i18n="eq_h">Equalizer</h2>
+        <div class="card list">
+          <label class="item"><div><b data-i18n="eq_en_title">Enable equalizer</b><p class="muted" data-i18n="eq_en_desc">Shapes the sound of every YouTube video with a 10-band equalizer. Picking a preset or moving a slider turns it on.</p></div><span class="sw"><input type="checkbox" data-k="eq.enabled"><i></i></span></label>
+        </div>
+
+        <div class="card" id="eqPresetCard" data-dep="eq.enabled">
+          <div class="tabs" role="tablist" data-i18n-aria="eq_tabs_aria" aria-label="Preset groups">
+            <button type="button" role="tab" data-tab="music" data-i18n="eq_tab_music">Music</button>
+            <button type="button" role="tab" data-tab="video" data-i18n="eq_tab_video">Video</button>
+            <button type="button" role="tab" data-tab="custom" data-i18n="eq_tab_custom">My presets</button>
+          </div>
+          <div id="eqChips" class="chips"></div>
+        </div>
+
+        <div class="card" data-dep="eq.enabled">
+          <div class="hd"><b><span data-i18n="eq_bands">Bands</span> <span id="eqCur" class="muted"></span></b><button type="button" id="eqFlat" data-i18n="eq_flat_btn">Reset to flat</button></div>
+          <svg id="eqCurve" viewBox="0 0 600 140" preserveAspectRatio="none" role="img" data-i18n-aria="eq_curve_aria" aria-label="Frequency response curve">
+            <line x1="0" y1="70" x2="600" y2="70" class="g0"/>
+            <line x1="0" y1="10" x2="600" y2="10" class="g"/><line x1="0" y1="40" x2="600" y2="40" class="g"/>
+            <line x1="0" y1="100" x2="600" y2="100" class="g"/><line x1="0" y1="130" x2="600" y2="130" class="g"/>
+            <path id="eqPath" d=""/>
+          </svg>
+          <div id="eqBands" class="bands"></div>
+          <div class="pre"><label for="eqPre" data-i18n="eq_preamp">Preamp</label><input type="range" id="eqPre" min="-12" max="12" step="0.5"><b id="eqPreVal">0 dB</b></div>
+        </div>
+
+        <div class="card" data-dep="eq.enabled">
+          <b data-i18n="eq_save_h">Save your own preset</b>
+          <p class="muted small" data-i18n="eq_save_d">Adjust the sliders above, give it a name and save it. It appears under “My presets” here and in the quick menu.</p>
+          <div class="save">
+            <input type="text" id="presetName" maxlength="30" placeholder="Preset name" data-i18n-ph="eq_name_ph" data-i18n-aria="eq_name_ph" aria-label="Preset name">
+            <button type="button" class="primary" id="eqSave" data-i18n="eq_save_btn">Save as new</button>
+            <button type="button" id="eqUpdate" hidden data-i18n="eq_upd_btn">Update current preset</button>
+            <span id="eqMsg" class="muted" role="status"></span>
+          </div>
+        </div>
+
+        <div class="pg-aside">
+          <div class="card aside-card">
+            <div class="hd"><div><b data-i18n="eq_aside_h">Active status</b></div></div>
+            <div class="as-sect"><b data-i18n="eq_aside_preset">Active preset</b><p class="muted small" id="eqAsidePreset">-</p></div>
+            <div class="as-sect"><b data-i18n="eq_aside_status">Status</b><p class="muted small" id="eqAsideStatus">-</p></div>
+            <p class="as-tip" data-i18n="eq_tip">Tip: double-click a slider to reset it. Lower the preamp if boosted bands make the sound distort.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="data" data-sec="data" data-title-key="nav_data_about" class="has-aside">
+        <h2 class="sec-h" data-i18n="nav_data_about">Data &amp; About</h2>
+        <div class="card btns">
+          <button id="exp" data-i18n="btn_export">Export settings</button>
+          <button id="imp" data-i18n="btn_import">Import settings</button><input type="file" id="file" accept="application/json" hidden>
+          <button id="rstStats" class="btn-danger" data-i18n="btn_rst_stats">Reset statistics</button>
+          <button id="rstSet" class="btn-danger" data-i18n="btn_rst_set">Restore default settings</button>
+          <span id="msg" class="muted" role="status"></span>
+        </div>
+      
+        <div class="card list">
+          <div class="item col as-head"><div><b data-i18n="as_dt_h">.</b></div></div>
+          <div class="item"><div><b data-i18n="btn_export">.</b><p class="muted" data-i18n="as_dt_exp">.</p></div></div>
+          <div class="item"><div><b data-i18n="btn_import">.</b><p class="muted" data-i18n="as_dt_imp">.</p></div></div>
+          <div class="item"><div><b data-i18n="btn_rst_stats">.</b><p class="muted" data-i18n="as_dt_rst_stats">.</p></div></div>
+          <div class="item"><div><b data-i18n="btn_rst_set">.</b><p class="muted" data-i18n="as_dt_rst_set">.</p></div></div>
+        </div>
+        
+        <div class="pg-aside"><div class="card aside-card"><div class="hd"><div><b data-i18n="as_st_h">.</b></div></div><div class="as-kv"><span data-i18n="as_st_prof">.</span><b data-store="prof">0</b></div><div class="as-kv"><span data-i18n="as_st_eq">.</span><b data-store="eq">0</b></div><div class="as-kv"><span data-i18n="as_st_size">.</span><b data-store="size">0</b></div><div class="as-kv"><span data-i18n="as_st_days">.</span><b data-store="days">0</b></div><p class="muted small as-cap" data-i18n="as_st_note">.</p></div><div class="card aside-card"><div class="as-kv"><span data-i18n="as_ab_ver">.</span><b id="asVer">—</b></div></div><div class="card aside-card"><div class="hd"><div><b data-i18n="as_ab_priv">.</b></div></div><div class="as-sect"><b data-i18n="as_ab_sent_h">.</b><p class="muted small" data-i18n="as_ab_sent">.</p></div><div class="as-sect"><b data-i18n="as_ab_local_h">.</b><p class="muted small" data-i18n="as_ab_local">.</p></div></div></div>
+      </section>
+
+      
+    </main>
+  </div>
+</div>
+<script src="i18n.js"></script>
+<script src="shared.js"></script>
+<script src="progressbar.js"></script>
+<script src="themes/security.js"></script>
+<script src="themes/zip.js"></script>
+<script src="themes/db.js"></script>
+<script src="themes/catalog.js"></script>
+<script src="themes/ui.js"></script>
+<script src="dashboard.js"></script>
+</body></html>
